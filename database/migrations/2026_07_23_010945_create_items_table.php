@@ -6,24 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('category_id');
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->string('name');
+            $table->string('slug')->unique();
             $table->string('brand');
             $table->integer('price');
             $table->integer('stock');
+            $table->text('description')->nullable();
+
+            $table->json('specifications')->nullable();
+
+            // TAMBAHKAN BARIS INI UNTUK MENAMPUNG NAMA FOTO (ARRAY JSON)
+            $table->json('images')->nullable();
+
+            $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('items');
